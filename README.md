@@ -56,7 +56,7 @@ All 17 tests pass. Chrome end-to-end checks cover gameplay, banked earnings, sho
 Create a repository and upload these files with index.html at its root. In Settings → Pages, choose Deploy from a branch, main, /(root), and save. Open the resulting Pages URL and verify gameplay, saves, audio unlock and subdirectory asset loading. All production resources use relative paths. No backend, secrets or build workflow is required. Add the verified live link here after publishing.
 
 ## Presentation and process
-[Design](docs/design-document.md) · [development log](docs/development-log.md) · [rubric checklist](docs/rubric-checklist.md) · [video shot list](docs/video-shot-list.md) · [asset credits](docs/asset-credits.md).
+[Design](docs/design-document.md) · [rubric checklist](docs/rubric-checklist.md) · [video shot list](docs/video-shot-list.md) · [asset credits](docs/asset-credits.md).
 
 Authentic screenshots from the running game are included below. Video is omitted from this release at the artist’s request.
 

@@ -11,7 +11,6 @@ Efficiency refinement reused the existing implementation. Fixed HUD DOM replacem
 - [Design decisions](design-document.md)
 - [Rubric mapping](rubric-checklist.md)
 - [Actual screenshots](screenshots/final/)
-- [Artist session log template](development-log.md)
 - [Asset credits](asset-credits.md)
 
 ## Submission checklist
