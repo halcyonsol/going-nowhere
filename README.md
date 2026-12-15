@@ -20,7 +20,7 @@ Open http://localhost:4173. ES modules require HTTP rather than opening index.ht
 - Touch: Jump, Slide, Use buttons. Rest and pause use HTML buttons.
 
 ## Systems
-Seeded obstacle templates supply crates, low pipes, gaps and coin arcs. Speed grows from 220 to 360 pixels/second. A boost reaches 432. Time Distortion has a 180-pixel/second floor to preserve comfortable gap clearance. Templates are at least 650 pixels apart; gaps are 80 pixels wide. A 120 Hz simulation includes jump buffering, coyote time, forgiving hitboxes and variable jump height. Objects are pruned behind the camera.
+Seeded obstacle templates supply crates, concrete k-rails, low pipes and gaps. Coin patterns include safe ground trails, solid-ground jump arcs and slide-through rewards; gap coins remain on the platforms before and after the pit. Speed grows from 220 to 360 pixels/second. A boost reaches 432. Time Distortion has a 180-pixel/second floor to preserve comfortable gap clearance. Templates are at least 650 pixels apart; gaps are 80 pixels wide. A 120 Hz simulation includes jump buffering, coyote time, forgiving hitboxes and variable jump height. Objects are pruned behind the camera.
 
 The City gradually becomes the Underground after 540 m; the cycle repeats. Parallax architecture, rain, advertisements and a recurring departure board establish the atmosphere. Optional rest windows begin at 250 m, then recur every 300 m. Rest freezes physics, distance and effect timers indefinitely. Return to the Station banks your run.
 
@@ -49,7 +49,7 @@ Creative references: Subway Surfers, Undertale, The Last Night, Eastward and Dea
 ```sh
 npm test
 ```
-All 14 tests pass. Chrome end-to-end checks cover gameplay, banked earnings, shop, saved outfits, dealer locking, rest, powers, audio unlock and touch input. Node's built-in test runner needs no packages. Add ?debug to the local URL for obstacle outlines and object counts. See [testing log](docs/testing-log.md) for executed checks and remaining manual work.
+All 16 tests pass. Chrome end-to-end checks cover gameplay, banked earnings, shop, saved outfits, dealer locking, rest, powers, audio unlock and touch input. Node's built-in test runner needs no packages. Add ?debug to the local URL for obstacle outlines and object counts. See [testing log](docs/testing-log.md) for executed checks and remaining manual work.
 
 ## GitHub Pages
 Create a repository and upload these files with index.html at its root. In Settings → Pages, choose Deploy from a branch, main, /(root), and save. Open the resulting Pages URL and verify gameplay, saves, audio unlock and subdirectory asset loading. All production resources use relative paths. No backend, secrets or build workflow is required. Add the verified live link here after publishing.

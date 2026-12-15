@@ -25,3 +25,5 @@ Final-build browser checks separately verified outfit purchase/equip/reload pers
 Capture tooling: tools/browser-finish.mjs; final checks: tools/browser-final-check.mjs. Browser tests use local Chrome DevTools on port 9227. Recording uses real screenshots encoded by MediaRecorder, with normal gameplay and unmodified currency. Cosmetic persistence checks use a separately labeled test fixture and restore the user's saved state. The demo is silent; audio listening is not claimed.
 
 Unverified: actual Safari/Firefox, physical touch hardware, subjective audio mix, extended human balancing. No deployment test because no repository is configured.
+
+Coin-route/k-rail fix: 16 tests passed, including gap coin exclusion, increased pattern variety, bounded generation and k-rail clearance across speed/effect combinations. Chrome death-screen capture verified visible Play again (R) text with dark text on brass; clicking it restarted successfully.

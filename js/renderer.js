@@ -47,9 +47,15 @@ export function render(state,run,s,t,debug=false,flip=false){
  if(playing){
  for(const o of run.world.objects){const x=o.x-scroll;if(o.type==='gap'){rect(x,430,o.w,110,'#080e13');rect(x-4,430,4,20,'#c6ab75');rect(x+o.w,430,4,20,'#c6ab75')}
  if(o.type==='crate'){rect(x,393,o.w,37,'#77584d');rect(x,393,o.w,4,'#cfaa80');rect(x+5,400,o.w-10,24,'#473b38');for(let j=0;j<3;j++)rect(x+5+j*11,401,5,21,'#a98763')}
+ if(o.type==='krail'){
+ c.fillStyle='#778589';c.beginPath();c.moveTo(x,430);c.lineTo(x+8,415);c.lineTo(x+15,398);c.lineTo(x+o.w-15,398);c.lineTo(x+o.w-8,415);c.lineTo(x+o.w,430);c.closePath();c.fill();
+ rect(x+15,398,o.w-30,4,'#d1ccc0');rect(x+8,416,o.w-16,5,'#c6ab75');
+ for(let j=12;j<o.w-10;j+=14)rect(x+j,416,7,5,'#29333a');
+ rect(x+3,427,o.w-6,3,'#46545b');
+ }
  if(o.type==='pipe'){rect(x,342,o.w,53,'#34464e');rect(x,389,o.w,6,'#c6ab75');for(let j=0;j<o.w;j+=20)rect(x+j,383,10,6,'#171f27')}
  if(o.type==='coin'&&!o.collected){rect(x-5,o.y-7,10,14,'#c6ab75');rect(x-2,o.y-4,3,8,'#f1dc9f')}
- if(debug&&o.type!=='coin'){c.strokeStyle='#ff7777';c.strokeRect(x,o.type==='crate'?393:o.type==='gap'?430:342,o.w,o.type==='crate'?37:53)}
+ if(debug&&o.type!=='coin'){c.strokeStyle='#ff7777';c.strokeRect(x,o.type==='crate'?393:o.type==='krail'?398:o.type==='gap'?430:342,o.w,o.type==='crate'?37:o.type==='krail'?32:53)}
  }
  for(const p of run.particles){c.globalAlpha=p.life*2;text('+1',p.x-scroll,p.y-(.5-p.life)*60,14);c.globalAlpha=1}
  if(run.restAvailable||state==='rest'){rect(530,400,100,8,'#927f60');rect(540,408,5,22,'#4b514e');rect(615,408,5,22,'#4b514e');lamp(650,260);text('YOU MAY STAY.',530,375,11)}

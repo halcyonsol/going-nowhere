@@ -18,7 +18,7 @@ Refresh discards unfinished earnings; spent consumables remain spent. One-tab lo
 ?debug displays hitboxes. ?capture exposes only a read-only snapshot for browser QA. Normal sessions expose neither.
 
 ## Verification
-14 automated tests pass, including hazard clearance at starting/capped/boosted/slowed speeds.
+16 automated tests pass, including hazard clearance at starting/capped/boosted/slowed speeds.
 Actual Chrome playthrough reached 850 m, banked 31 earned coins, bought/equipped magnet, rested, tested dealer invalid and repeated wagers, and activated magnet; no runtime exceptions.
 Final-build Chrome checks: outfit purchase/equip/reload, boost/slow, pause freeze, settings, audio unlock and simulated touch jump passed, no runtime exceptions.
 The test scripts temporarily isolate save data and restore it.
@@ -28,3 +28,5 @@ Published source: https://github.com/halcyonsol/going-nowhere. GitHub Pages uses
 Actual artist hours and reflections must be supplied by the artist; no 20-hour claim.
 Safari/Firefox, physical mobile devices, subjective sound quality and long-term difficulty balance need human acceptance testing.
 Optional double jump, multiplier, upgrades, achievements and third biome are deliberately out of scope.
+
+Latest gameplay fix: gap coin trails no longer suggest a jump ending in a pit. Added more ground/slide/jump coins and a concrete k-rail. Explicit high-contrast Play again (R) button verified visually in Chrome and by restart click.
