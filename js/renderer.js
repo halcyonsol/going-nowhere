@@ -9,7 +9,7 @@ export function character(x,y,t,outfit,pose='idle',effect=null){
  c.save();c.translate(Math.round(x),Math.round(y+bob));if(sliding)c.scale(1.3,.48);if(pose==='death'){c.rotate(-1.2);c.translate(15,-12)}
  const stride=pose==='run'?Math.sin(t*18)*8:rest?10:2;
  if(rest)c.translate(0,10);
- rect(-10,-22,8,22-stride,'#1b242b');rect(3,-22,8,22+stride,'#242e35');rect(-13,-3-stride,13,5,'#11171c');rect(3,-3+stride,15,5,'#11171c');
+ rect(-10,-22,8,22-stride,'#29363b');rect(3,-22,8,22+stride,'#242e35');rect(-13,-3-stride,13,5,'#11171c');rect(3,-3+stride,15,5,'#11171c');
  if(pose==='jump'||pose==='fall'){rect(-22,-45,8,pose==='jump'?12:22,o.jacket);rect(16,-49,7,16,o.jacket)}
  rect(-14,-44,28,28,o.jacket);rect(-17,-40,7,24,'#28363c');rect(11,-40,6,22,o.jacket);rect(-8,-60,18,19,'#b4aa93');rect(-10,-62,21,9,'#26343a');rect(7,-51,3,3,'#1a2028');rect(-12,-44,27,5,o.scarf);rect(-30,-43+Math.sin(t*7)*2,20,5,o.scarf);
  if(effect){c.strokeStyle='#c6ab7588';c.beginPath();c.arc(0,-28,40+Math.sin(t*4)*3,0,Math.PI*2);c.stroke()}
@@ -21,24 +21,28 @@ export function render(state,run,s,t,debug=false,flip=false){
  const phase=playing?run.distance%1200:0;
  const underground=playing?Math.min(1,Math.max(0,(phase-540)/100),Math.max(0,(1200-phase)/100)):0;
  rect(0,0,960,540,'#15232d');
- const sky=c.createLinearGradient(0,0,0,430);sky.addColorStop(0,'#18252e');sky.addColorStop(1,'#53636a');c.fillStyle=sky;c.fillRect(0,0,960,430);
+ const sky=c.createLinearGradient(0,0,0,430);sky.addColorStop(0,'#263640');sky.addColorStop(1,'#66777c');c.fillStyle=sky;c.fillRect(0,0,960,430);
  glow(740,105,190,'#b8b99d22');rect(735,81,26,26,'#a9b7b555');
  for(let layer=0;layer<3;layer++){
  const bw=layer===0?100:150;const anomaly=playing&&run.distance>900&&Math.floor(run.distance/180)%4===1;
  const offset=scroll*[.08,.25,.55][layer]*(layer===0&&anomaly?-1:1);
  for(let i=-2;i<12;i++){const worldIndex=Math.floor(offset/bw)+i;const x=i*bw-offset%bw;const h=90+((worldIndex*73+layer*47)%130+130)%130;const y=420-h-layer*22;
- rect(x,y,bw-9,h+100,['#263740','#2d414b','#354c56'][layer]);rect(x+7,y-5,bw-24,5,'#4a5d65');rect(x+19,y-20,3,20,'#394f58');
- for(let row=0;row<8;row++)for(let col=0;col<5;col++){const lit=(worldIndex+row*3+col*7)%5===0;rect(x+13+col*23,y+16+row*23,7,11,lit?'#bcab735c':'#172d3699')}
+ rect(x,y,bw-9,h+100,['#384a53','#3e535d','#435d66'][layer]);rect(x+7,y-5,bw-24,5,'#4a5d65');rect(x+19,y-20,3,20,'#394f58');
+ for(let row=0;row<8;row++)for(let col=0;col<5;col++){const lit=(worldIndex+row*3+col*7)%5===0;rect(x+13+col*23,y+16+row*23,7,11,lit?'#bcab735c':'#263c4566')}
  if(layer===2){rect(x+10,y+40,65,2,'#85929233');rect(x+80,y+30,23,110,'#172b33');rect(x+83,y+35,2,98,'#b77a6866')}
  }
  }
  // The tunnel enters as a gradual architectural overlay.
- c.globalAlpha=underground;rect(0,0,960,430,'#1b242b');
- for(let i=-1;i<7;i++){const x=i*210-(scroll*.55)%210;rect(x,65,15,365,'#3f4a4c');rect(x,65,210,13,'#56615e');rect(x+25,120,145,230,'#121e24');rect(x+38,135,120,3,'#33474c');rect(x+55,89,80,4,'#bdad83');glow(x+95,100,100,'#c2a86522');text('PLATFORM 00',x+35,310,10,'#778783')}
+ c.globalAlpha=underground;rect(0,0,960,430,'#29363b');
+ for(let i=-1;i<7;i++){const x=i*210-(scroll*.55)%210;rect(x,65,15,365,'#3f4a4c');rect(x,65,210,13,'#56615e');rect(x+25,120,145,230,'#26373e');rect(x+38,135,120,3,'#33474c');rect(x+55,89,80,4,'#bdad83');glow(x+95,100,100,'#c2a86522');text('PLATFORM 00',x+35,310,10,'#778783')}
  for(let y=20;y<60;y+=12)rect(0,y,960,4,'#4f5a57');c.globalAlpha=1;
  c.globalAlpha=1-underground;
  if(!s.settings.reduced){c.strokeStyle='#b9ced218';c.beginPath();for(let i=0;i<95;i++){const x=(i*97+t*75)%1000,y=(i*71+t*240)%480;c.moveTo(x,y);c.lineTo(x-5,y+18)}c.stroke()}
  c.globalAlpha=1;
+ // Haze softens distant architecture without blurring the gameplay layer.
+ const haze=c.createLinearGradient(0,210,0,430);
+ haze.addColorStop(0,'#a4b8bb00');haze.addColorStop(1,'#a4b8bb26');
+ c.fillStyle=haze;c.fillRect(0,160,960,270);
  const signX=730-(scroll*.25)%1300;
  rect(signX,180,200,58,'#18242be8');rect(signX,180,200,2,'#a29372');text(playing?['YOU ARE ALMOST THERE.','EARN MORE. BECOME MORE.','PROGRESS IS MANDATORY.','REST IS LOST REVENUE.','PLEASE CONTINUE.'][Math.min(4,Math.floor(run.distance/300))]:'YOU ARE ALMOST THERE.',signX+12,205,12);text('DEPARTMENT OF FORWARD MOTION',signX+12,224,8,'#8a9a9d');
  rect(0,430,960,110,'#15212a');rect(0,430,960,6,'#8a9999');rect(0,440,960,8,'#35454a');
@@ -54,7 +58,7 @@ export function render(state,run,s,t,debug=false,flip=false){
  rect(x+3,427,o.w-6,3,'#46545b');
  }
  if(o.type==='pipe'){rect(x,342,o.w,53,'#34464e');rect(x,389,o.w,6,'#c6ab75');for(let j=0;j<o.w;j+=20)rect(x+j,383,10,6,'#171f27')}
- if(o.type==='coin'&&!o.collected){rect(x-5,o.y-7,10,14,'#c6ab75');rect(x-2,o.y-4,3,8,'#f1dc9f')}
+ if(o.type==='coin'&&!o.collected){glow(x,o.y,15,'#d8bd8325');c.fillStyle='#d7bd85';c.beginPath();c.ellipse(x,o.y,5,7,0,0,Math.PI*2);c.fill();rect(x-1,o.y-4,2,8,'#f0dfb5')}
  if(debug&&o.type!=='coin'){c.strokeStyle='#ff7777';c.strokeRect(x,o.type==='crate'?393:o.type==='krail'?398:o.type==='gap'?430:342,o.w,o.type==='crate'?37:o.type==='krail'?32:53)}
  }
  for(const p of run.particles){c.globalAlpha=p.life*2;text('+1',p.x-scroll,p.y-(.5-p.life)*60,14);c.globalAlpha=1}
@@ -71,5 +75,5 @@ export function render(state,run,s,t,debug=false,flip=false){
  }
  // A near foreground layer stays below the collision plane.
  for(let i=-1;i<10;i++){const x=i*155-(scroll*1.15)%155;rect(x,520,65,20,'#0b141b');rect(x+5,510,3,30,'#18282e')}
- const vignette=c.createRadialGradient(480,270,180,480,270,590);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'#080d1577');c.fillStyle=vignette;c.fillRect(0,0,960,540);
+ const vignette=c.createRadialGradient(480,270,180,480,270,590);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'#16232b44');c.fillStyle=vignette;c.fillRect(0,0,960,540);
 }

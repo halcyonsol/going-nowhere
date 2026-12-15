@@ -27,3 +27,5 @@ Capture tooling: tools/browser-finish.mjs; final checks: tools/browser-final-che
 Unverified: actual Safari/Firefox, physical touch hardware, subjective audio mix, extended human balancing. No deployment test because no repository is configured.
 
 Coin-route/k-rail fix: 16 tests passed, including gap coin exclusion, increased pattern variety, bounded generation and k-rail clearance across speed/effect combinations. Chrome death-screen capture verified visible Play again (R) text with dark text on brass; clicking it restarted successfully.
+
+Safe coin sections / soft visuals: 17 tests passed. New checks cover every coin against every hazard across 30 seeded worlds, including chunk boundaries, and simulate a late jump at the last coin followed by landing and a second jump across normal/boost/slow speeds. Browser loaded without runtime exceptions; screenshot visually inspected for softer background and isolated coin arc.

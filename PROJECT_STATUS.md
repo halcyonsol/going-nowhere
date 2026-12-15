@@ -18,7 +18,7 @@ Refresh discards unfinished earnings; spent consumables remain spent. One-tab lo
 ?debug displays hitboxes. ?capture exposes only a read-only snapshot for browser QA. Normal sessions expose neither.
 
 ## Verification
-16 automated tests pass, including hazard clearance at starting/capped/boosted/slowed speeds.
+17 automated tests pass, including hazard clearance at starting/capped/boosted/slowed speeds.
 Actual Chrome playthrough reached 850 m, banked 31 earned coins, bought/equipped magnet, rested, tested dealer invalid and repeated wagers, and activated magnet; no runtime exceptions.
 Final-build Chrome checks: outfit purchase/equip/reload, boost/slow, pause freeze, settings, audio unlock and simulated touch jump passed, no runtime exceptions.
 The test scripts temporarily isolate save data and restore it.
@@ -30,3 +30,5 @@ Safari/Firefox, physical mobile devices, subjective sound quality and long-term 
 Optional double jump, multiplier, upgrades, achievements and third biome are deliberately out of scope.
 
 Latest gameplay fix: gap coin trails no longer suggest a jump ending in a pit. Added more ground/slide/jump coins and a concrete k-rail. Explicit high-contrast Play again (R) button verified visually in Chrome and by restart click.
+
+Latest revision: replaced hazard-adjacent rewards entirely with separate safe coin sections (600 px minimum forward clearance, 300 px after a hazard). Added cross-chunk spacing checks across 30 seeds and late-jump landing/re-jump simulations at normal/boost/slow speeds. Softer atmospheric palette, background haze, smooth scaling and coin glow verified visually in Chrome.

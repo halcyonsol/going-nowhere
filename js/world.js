@@ -1,26 +1,22 @@
 export const PHYSICS={gravity:1800,jump:-620,ground:430,maxSpeed:360,boostSpeed:432};
 export function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-// Gap rewards stay on solid ground: never advertise a jump that ends in a pit.
+// Reward rooms are separate from hazards. Even a late full jump at the last
+// coin has time to land and recover before the next obstacle at boost speed.
+export const COIN_CLEARANCE=600;
 export function coinPattern(hazard){
- const {x,type,w}=hazard,coins=[];
- const coin=(cx,y)=>coins.push({type:'coin',x:cx,y,w:8});
- for(let i=0;i<5;i++)coin(x-300+i*28,405);
- if(type==='crate'||type==='krail'){
-  for(let i=0;i<5;i++)coin(x+w/2-60+i*30,345-Math.sin(i/4*Math.PI)*45);
- }else if(type==='pipe'){
-  for(let i=0;i<3;i++)coin(x+15+i*30,416);
- }
- for(let i=0;i<5;i++)coin(x+w+90+i*28,405);
+ const start=hazard.x+hazard.w,coins=[];
+ for(let i=0;i<9;i++)coins.push({type:'coin',x:start+300+i*24,y:405,w:8});
+ for(let i=0;i<7;i++)coins.push({type:'coin',x:start+600+i*28,y:350-Math.sin(i/6*Math.PI)*50,w:8});
  return coins;
 }
 export class World{
- constructor(seed=Date.now()){this.random=rng(seed);this.objects=[];this.next=1100}
+ constructor(seed=Date.now()){this.random=rng(seed);this.objects=coinPattern({x:0,w:0});this.next=1800}
  generate(scroll){
   while(this.next<scroll+1600){
    const type=['crate','pipe','gap','krail'][Math.floor(this.random()*4)];
    const hazard={x:this.next,type,w:type==='gap'?80:type==='pipe'?95:type==='krail'?54:38,done:false};
    this.objects.push(hazard,...coinPattern(hazard));
-   this.next+=650+this.random()*200;
+   this.next+=1600+this.random()*250;
   }
   this.objects=this.objects.filter(o=>o.x>scroll-200&&!o.collected);
  }
