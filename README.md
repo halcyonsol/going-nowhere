@@ -3,18 +3,7 @@
 
 A static browser artwork about productivity, accumulation, and repetition. Your character runs in place while a procedural city moves around them. The Station sells temporary relief; a dealer exchanges effort for uncertainty; a bench asks nothing.
 
-**Status:** complete local playable build, ready for GitHub Pages. Includes authentic screenshots. [Play online](https://halcyonsol.github.io/going-nowhere/) · [Source repository](https://github.com/halcyonsol/going-nowhere). Procedural graphics and audio are original, replaceable placeholder assets. No claimed artist hours or grade.
-
-## Artist statement — supplied preliminary draft
-Going Nowhere is an interactive browser-based artwork exploring repetition, consumption, productivity, and the pursuit of fulfillment. I wanted to create an experience that initially appears to be a conventional endless platformer but gradually reveals a more contradictory and introspective nature.
-
-The player continuously runs, collects coins, purchases possessions, and attempts to travel further. Despite their apparent progress, the character remains horizontally stationary while the world moves around them. This reflects my interest in how achievement is often measured through productivity and accumulation rather than personal fulfillment.
-
-Inspired by the progression systems of Subway Surfers, the character-driven interactions of Undertale, and atmospheric digital environments, the project uses procedural generation, persistent data, interactive sound, and player decisions to communicate its themes.
-
-The dealer introduces uncertainty by allowing players to exchange earned progress for chance. In contrast, resting offers an opportunity to exist outside the game's systems of measurement.
-
-Ultimately, the experience asks whether constantly moving, accumulating, and improving necessarily means we are getting somewhere.
+**Status:** complete local playable build, ready for GitHub Pages. Includes authentic screenshots. [Play online](https://halcyonsol.github.io/going-nowhere/) · [Source repository](https://github.com/halcyonsol/going-nowhere). Procedural graphics and audio are original, replaceable placeholder assets.
 
 ## Play locally
 Run from this directory:
@@ -48,7 +37,7 @@ Versioned localStorage validates known fields. Unsupported versions reset to def
 - js/save.js: schema validation and centralized economy.
 - js/audio.js: Web Audio drone, filtered noise ambience and event tones.
 - js/main.js: input, single animation loop, accessible HTML menus and state transitions.
-- js/data.js: tunable items, cosmetics and condensed statement.
+- js/data.js: tunable items and cosmetics.
 
 Adaptive audio smoothly changes drone gain between running and resting. Rhythmic tones begin after 100 m and change pitch underground. Music, ambience and effects have independent controls. Audio starts only after an explicit click.
 
