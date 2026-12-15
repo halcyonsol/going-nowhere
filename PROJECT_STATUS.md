@@ -32,3 +32,5 @@ Optional double jump, multiplier, upgrades, achievements and third biome are del
 Latest gameplay fix: gap coin trails no longer suggest a jump ending in a pit. Added more ground/slide/jump coins and a concrete k-rail. Explicit high-contrast Play again (R) button verified visually in Chrome and by restart click.
 
 Latest revision: replaced hazard-adjacent rewards entirely with separate safe coin sections (600 px minimum forward clearance, 300 px after a hazard). Added cross-chunk spacing checks across 30 seeds and late-jump landing/re-jump simulations at normal/boost/slow speeds. Softer atmospheric palette, background haze, smooth scaling and coin glow verified visually in Chrome.
+
+Visual direction update: restrained teal/violet neon, NEX credit signage, rooftop antennae/ducts, overhead cables, surveillance cameras/drone and wet pavement reflections. Preserved soft haze, safe coin geometry and readable hazards. Browser preview inspected with no runtime exceptions; renderer syntax check passed.

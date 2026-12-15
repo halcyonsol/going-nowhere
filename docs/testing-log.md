@@ -29,3 +29,5 @@ Unverified: actual Safari/Firefox, physical touch hardware, subjective audio mix
 Coin-route/k-rail fix: 16 tests passed, including gap coin exclusion, increased pattern variety, bounded generation and k-rail clearance across speed/effect combinations. Chrome death-screen capture verified visible Play again (R) text with dark text on brass; clicking it restarted successfully.
 
 Safe coin sections / soft visuals: 17 tests passed. New checks cover every coin against every hazard across 30 seeded worlds, including chunk boundaries, and simulate a late jump at the last coin followed by landing and a second jump across normal/boost/slow speeds. Browser loaded without runtime exceptions; screenshot visually inspected for softer background and isolated coin arc.
+
+Cyberpunk art pass: renderer syntax check passed. Real browser title/gameplay screenshots inspected; no runtime exceptions captured. Gameplay generation and physics unchanged. Drone motion respects reduced-motion setting.
