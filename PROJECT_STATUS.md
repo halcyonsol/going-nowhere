@@ -34,3 +34,5 @@ Latest gameplay fix: gap coin trails no longer suggest a jump ending in a pit. A
 Latest revision: replaced hazard-adjacent rewards entirely with separate safe coin sections (600 px minimum forward clearance, 300 px after a hazard). Added cross-chunk spacing checks across 30 seeds and late-jump landing/re-jump simulations at normal/boost/slow speeds. Softer atmospheric palette, background haze, smooth scaling and coin glow verified visually in Chrome.
 
 Visual direction update: restrained teal/violet neon, NEX credit signage, rooftop antennae/ducts, overhead cables, surveillance cameras/drone and wet pavement reflections. Preserved soft haze, safe coin geometry and readable hazards. Browser preview inspected with no runtime exceptions; renderer syntax check passed.
+
+Reference-directed skyline: original dense pixel city with three cached parallax layers, varied tower silhouettes/roofs, fine illuminated windows, purple atmospheric depth, coral cloud bands and pink neon signage. js/city.js owns the cached background; renderer retains gameplay entities. Real Chrome screenshots inspected with no exceptions; syntax checks passed.

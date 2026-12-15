@@ -34,6 +34,7 @@ Versioned localStorage validates known fields. Unsupported versions reset to def
 ## Architecture and assets
 - js/world.js: fixed-step physics, seeded generator, collision.
 - js/renderer.js: original procedural Canvas scenes, character animation and palettes.
+- js/city.js: cached pixel-art skyline layers, illuminated facades and stepped clouds.
 - js/save.js: schema validation and centralized economy.
 - js/audio.js: Web Audio drone, filtered noise ambience and event tones.
 - js/main.js: input, single animation loop, accessible HTML menus and state transitions.

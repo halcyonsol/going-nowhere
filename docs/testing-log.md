@@ -31,3 +31,5 @@ Coin-route/k-rail fix: 16 tests passed, including gap coin exclusion, increased 
 Safe coin sections / soft visuals: 17 tests passed. New checks cover every coin against every hazard across 30 seeded worlds, including chunk boundaries, and simulate a late jump at the last coin followed by landing and a second jump across normal/boost/slow speeds. Browser loaded without runtime exceptions; screenshot visually inspected for softer background and isolated coin arc.
 
 Cyberpunk art pass: renderer syntax check passed. Real browser title/gameplay screenshots inspected; no runtime exceptions captured. Gameplay generation and physics unchanged. Drone motion respects reduced-motion setting.
+
+Reference-directed pixel skyline: js/city.js and renderer.js syntax checks passed. Chrome title and gameplay previews rendered without captured runtime exceptions. Cached offscreen layers avoid rebuilding thousands of facade/window details per frame. Gameplay and safe coin layout unchanged.
