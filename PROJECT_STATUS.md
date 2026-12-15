@@ -1,0 +1,30 @@
+# Going Nowhere — complete local build
+Read this first in future sessions. Specification: docs/project-specification.md.
+
+## Delivered
+Static Canvas/ES-module game with fixed-step physics, seeded bounded terrain, jump buffering/coyote time, jump/slide/gaps, capped difficulty, death/restart and once-only banking.
+City + Underground with crossfades, four parallax rates, weather, animated protagonist, advertisements and visual anomaly.
+Station, shop, four working consumables, four purchasable outfit palettes, previews, persistent stats/settings.
+Dealer with contextual skippable typewriter dialogue, fair Web Crypto outcomes, animation lock and save-before-reveal.
+Safe voluntary rest: seated pose, frozen distance/hazards/effects, softer audio, bank-and-return.
+Adaptive procedural audio, keyboard and touch controls, visibility pause and reduced ambient motion.
+Authentic screenshots and actual-play video; README, process, testing, credits and deployment instructions.
+
+## Architecture / persistence
+Compact modules in js/. No dependency installation/build. Relative paths and .nojekyll support GitHub Pages.
+Original procedural art/audio remain explicitly replaceable placeholder assets, not commissioned artwork.
+Low configurable prices support early purchases. Slow effect floors at 180 px/s; 80 px gaps and 1-second slide preserve timing margins.
+Refresh discards unfinished earnings; spent consumables remain spent. One-tab localStorage model, player-editable saves.
+?debug displays hitboxes. ?capture exposes only a read-only snapshot for browser QA. Normal sessions expose neither.
+
+## Verification
+14 automated tests pass, including hazard clearance at starting/capped/boosted/slowed speeds.
+Actual Chrome playthrough reached 850 m, banked 31 earned coins, bought/equipped magnet, rested, tested dealer invalid and repeated wagers, and activated magnet; no runtime exceptions.
+Final-build Chrome checks: outfit purchase/equip/reload, boost/slow, pause freeze, settings, audio unlock and simulated touch jump passed, no runtime exceptions.
+The test scripts temporarily isolate save data and restore it.
+
+## External / artist responsibilities
+No Git repository or remote is configured, so nothing is published. Follow README to deploy and verify the public URL.
+Actual artist hours and reflections must be supplied by the artist; no 20-hour claim.
+Safari/Firefox, physical mobile devices, subjective sound quality and long-term difficulty balance need human acceptance testing.
+Optional double jump, multiplier, upgrades, achievements and third biome are deliberately out of scope.

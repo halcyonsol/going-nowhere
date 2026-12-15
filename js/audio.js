@@ -1,0 +1,10 @@
+export class Audio{
+ constructor(){this.enabled=false;this.context=null;this.lastBeat=0}
+ async toggle(){if(!this.context){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;this.context=new C();this.music=this.context.createGain();this.ambient=this.context.createGain();this.effects=this.context.createGain();for(const g of [this.music,this.ambient,this.effects]){g.gain.value=0;g.connect(this.context.destination)}
+ for(const f of [55,82.41,110.2]){const o=this.context.createOscillator();o.type='sine';o.frequency.value=f;o.connect(this.music);o.start()}
+ const buffer=this.context.createBuffer(1,this.context.sampleRate*2,this.context.sampleRate);const a=buffer.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*.08;const source=this.context.createBufferSource();source.buffer=buffer;source.loop=true;const filter=this.context.createBiquadFilter();filter.type='lowpass';filter.frequency.value=900;this.filter=filter;source.connect(filter);filter.connect(this.ambient);source.start()}
+ this.enabled=!this.enabled;await this.context.resume();return this.enabled}
+ update(settings,state,distance){if(!this.context)return;const t=this.context.currentTime;const active=this.enabled&&!document.hidden;this.filter.frequency.setTargetAtTime(state==='run'&&distance%1200>540?280:900,t,.6);this.music.gain.setTargetAtTime(active?settings.music*(state==='run'?.11:.045):0,t,.3);this.ambient.gain.setTargetAtTime(active?settings.ambience:0,t,.4);this.effects.gain.value=active?settings.sfx*.15:0;if(active&&state==='run'&&distance>100&&t-this.lastBeat>.6){this.lastBeat=t;this.tone(distance>600?82:110,.15,'sine',this.music)}}
+ tone(f,d=.1,type='sine',dest=this.effects){if(!this.context||!this.enabled)return;const t=this.context.currentTime,o=this.context.createOscillator(),g=this.context.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(dest);o.start();o.onended=()=>{o.disconnect();g.disconnect()};o.stop(t+d)}
+ sound(name){this.tone({jump:260,coin:880,die:65,power:440,flip:600,menu:330}[name]||220,.13)}
+}

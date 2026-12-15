@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+*.log
+
+# Local capture utilities and optional video are not published.
+tools/
+docs/video/
