@@ -3,7 +3,7 @@
 
 A static browser artwork about productivity, accumulation, and repetition. Your character runs in place while a procedural city moves around them. The Station sells temporary relief; a dealer exchanges effort for uncertainty; a bench asks nothing.
 
-**Status:** complete local playable build, ready for GitHub Pages. Includes authentic screenshots. GitHub Pages publication is being configured. Procedural graphics and audio are original, replaceable placeholder assets. No claimed artist hours or grade.
+**Status:** complete local playable build, ready for GitHub Pages. Includes authentic screenshots. [Play online](https://halcyonsol.github.io/going-nowhere/) · [Source repository](https://github.com/halcyonsol/going-nowhere). Procedural graphics and audio are original, replaceable placeholder assets. No claimed artist hours or grade.
 
 ## Artist statement — supplied preliminary draft
 Going Nowhere is an interactive browser-based artwork exploring repetition, consumption, productivity, and the pursuit of fulfillment. I wanted to create an experience that initially appears to be a conventional endless platformer but gradually reveals a more contradictory and introspective nature.

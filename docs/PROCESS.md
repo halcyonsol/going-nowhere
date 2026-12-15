@@ -20,7 +20,7 @@ Efficiency refinement reused the existing implementation. Fixed HUD DOM replacem
 - [x] Automated critical-system tests
 - [x] Authentic title, City, Station, shop and dealer screenshots
 - [x] Underground and rest screenshots
-- [x] Actual gameplay recording with closing title (silent WebM)
+- [x] Video omitted from release at the artist’s request
 - [ ] Human browser/device playtesting and balancing
 - [ ] Artist revision and final visual polish
 - [ ] Actual development-hours log addressing the 20-hour expectation

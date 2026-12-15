@@ -24,7 +24,7 @@ Final-build Chrome checks: outfit purchase/equip/reload, boost/slow, pause freez
 The test scripts temporarily isolate save data and restore it.
 
 ## External / artist responsibilities
-No Git repository or remote is configured, so nothing is published. Follow README to deploy and verify the public URL.
+Published source: https://github.com/halcyonsol/going-nowhere. GitHub Pages uses main / root at https://halcyonsol.github.io/going-nowhere/. Video and local browser tooling are excluded from the repository at the artist’s request.
 Actual artist hours and reflections must be supplied by the artist; no 20-hour claim.
 Safari/Firefox, physical mobile devices, subjective sound quality and long-term difficulty balance need human acceptance testing.
 Optional double jump, multiplier, upgrades, achievements and third biome are deliberately out of scope.
